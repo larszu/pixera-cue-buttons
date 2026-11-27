@@ -77,6 +77,18 @@ private final class Fixture {
 @main
 enum Smoke {
     static func main() throws {
+        if CommandLine.arguments.count == 4 && CommandLine.arguments[1] == "--companion-fixture" {
+            let fixture = Fixture(.tcp)
+            var client = PixeraClient(wireProtocol: .tcp, send: { data, _ in try fixture.send(data) },
+                                      receive: { _ in try fixture.receive() })
+            let cues = try client.scan().cues.filter { $0.color.isGreen }
+            let parent = URL(fileURLWithPath: CommandLine.arguments[2], isDirectory: true)
+            let settings = ExportSettings(host: "127.0.0.1", port: UInt16(CommandLine.arguments[3])!,
+                                          connectionLabel: "PIXERA", pageName: "PIXERA Cues", grid: .streamDeck)
+            print(try CompanionExport.write(cues: cues, settings: settings, inside: parent).path)
+            return
+        }
+
         if CommandLine.arguments.count == 4 && CommandLine.arguments[1] == "--live" {
             let mode = PixeraProtocol(rawValue: CommandLine.arguments[3])!
             let endpoint = try PixeraEndpoint(host: "127.0.0.1", port: CommandLine.arguments[2], wireProtocol: mode)

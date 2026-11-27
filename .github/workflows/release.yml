@@ -1,0 +1,50 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Test
+        run: ./test.sh
+      - name: Build and package Universal app
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            export APP_VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          bundle="$(./build.sh)"
+          version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$bundle/Contents/Info.plist")"
+          xcrun lipo -verify_arch arm64 x86_64 "$bundle/Contents/MacOS/PIXERACueButtons"
+          codesign --verify --strict "$bundle"
+          mkdir -p dist
+          ditto -c -k --sequesterRsrc --keepParent "$bundle" "dist/PIXERA-Cue-Buttons-${version}-macOS-universal.zip"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: pixera-cue-buttons-macos-universal
+          path: dist/*.zip
+          if-no-files-found: error
+          compression-level: 0
+      - uses: softprops/action-gh-release@v3
+        if: github.ref_type == 'tag'
+        with:
+          name: PIXERA Cue Buttons ${{ github.ref_name }}
+          files: dist/*.zip
+          fail_on_unmatched_files: true
+          generate_release_notes: true
+          body: |
+            **macOS 14 oder neuer (Apple Silicon und Intel).** Lade das ZIP unter Assets herunter, entpacke es und ziehe **PIXERA Cue Buttons.app** nach Programme.
+
+            Die App ist ad hoc signiert und nicht Apple-notarisiert. Beim ersten Start kann macOS eine manuelle Freigabe unter **Datenschutz & Sicherheit** verlangen.

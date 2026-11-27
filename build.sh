@@ -2,6 +2,12 @@
 set -euo pipefail
 
 project="$(cd "$(dirname "$0")" && pwd)"
+version="${APP_VERSION:-$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$project/Resources/Info.plist")}"
+if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+  printf 'Invalid app version: %s (expected x.y.z)\n' "$version" >&2
+  exit 1
+fi
+
 build="${BUILD_DIR:-$project/build}"
 if [[ "$build" != /* ]]; then build="$PWD/$build"; fi
 bundle="$build/PIXERA Cue Buttons.app"
@@ -28,6 +34,7 @@ fi
 xcrun swift -module-cache-path "$build/module-cache" "$project/Tools/MakeIcon.swift" "$contents/Resources/AppIcon.icns"
 
 cp "$project/Resources/Info.plist" "$contents/Info.plist"
+/usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $version" "$contents/Info.plist"
 cp "$project"/Resources/Fonts/* "$contents/Resources/Fonts/"
 codesign --force --sign - "$bundle"
 codesign --verify --strict "$bundle"

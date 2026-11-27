@@ -27,7 +27,8 @@ jobs:
           fi
           bundle="$(./build.sh)"
           version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$bundle/Contents/Info.plist")"
-          xcrun lipo -verify_arch arm64 x86_64 "$bundle/Contents/MacOS/PIXERACueButtons"
+          architectures="$(xcrun lipo -archs "$bundle/Contents/MacOS/PIXERACueButtons")"
+          [[ " $architectures " == *" arm64 "* && " $architectures " == *" x86_64 "* ]]
           codesign --verify --strict "$bundle"
           mkdir -p dist
           ditto -c -k --sequesterRsrc --keepParent "$bundle" "dist/PIXERA-Cue-Buttons-${version}-macOS-universal.zip"

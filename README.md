@@ -2,6 +2,13 @@
 
 Native macOS-App, die aus PIXERA-Timeline-Cues importierbare Buttons für Bitfocus Companion 5.1 erzeugt. Jeder Button übernimmt Cue-Nummer, Namen und Farbe. Auf Tastendruck springt PIXERA zum jeweiligen Cue und führt dessen eingestellte Operation aus.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dunkel.webp">
+  <img src="docs/screenshot-hell.webp" width="600" alt="PIXERA Cue Buttons nach dem Scan: 13 Cues aus zwei Timelines mit Nummer, Namen und HEX-Farbe, Raster 5 × 3">
+</picture>
+
+*Die App nach einem Scan gegen einen lokalen PIXERA-Simulator.*
+
 ## Download
 
 Lade das macOS-Universal-ZIP von den [GitHub-Releases](https://github.com/larszu/pixera-cue-buttons/releases) herunter. Entpacke es und ziehe **PIXERA Cue Buttons.app** nach Programme. Die App läuft ab macOS 14 auf Apple Silicon und Intel. Sie ist ad hoc signiert und nicht Apple-notarisiert; macOS kann beim ersten Öffnen eine manuelle Freigabe unter **Datenschutz & Sicherheit** verlangen.

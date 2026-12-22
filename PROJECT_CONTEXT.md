@@ -36,7 +36,7 @@ Stand 2026-12-16 · erzeugt aus Issues, PRs, Doku, git log, Memory (keine Chats)
 | CI auf PRs/main | unklar | nur release.yml vorhanden, kein Test-Workflow auf Push |
 
 ## Abhängigkeiten zu anderen LZ-Repos
-- Keine belegt. Extern: Bitfocus Companion 5.1, Modul AVStumpfl – Pixera, PIXERA Native API.
+- `larszu/lz-icons`: Das App-Symbol `Resources/AppIcon.icns` kommt aus dem gemeinsamen Icon-Satz und liegt fertig im Repo (Issue #4). Extern: Bitfocus Companion 5.1, Modul AVStumpfl – Pixera, PIXERA Native API.
 
 ## Offene Punkte (Issues)
 - Keine offenen Issues oder PRs.

@@ -43,4 +43,6 @@ Der Scan verwendet `Pixera.Timelines.getTimelines`, `Timeline.getName`, `Timelin
 
 Die Tests prüfen beide PIXERA-Protokolle und den Export mehrerer Companion-Seiten mit simulierten Antworten. Die Schrift Public Sans liegt unter der [SIL Open Font License](Resources/Fonts/OFL.txt) bei.
 
+Fremdbestandteile mit Lizenztexten stehen in [THIRD_PARTY_NOTICES.txt](Resources/THIRD_PARTY_NOTICES.txt); die App öffnet die Datei unter **PIXERA Cue Buttons → Lizenzen von Drittanbietern**. `Tools/drittlizenzen.py` erzeugt sie. Test und Build brechen ab, wenn ein mitgelieferter Bestandteil dort fehlt.
+
 `./test.sh --companion` startet zusätzlich eine getrennte Companion-5.1-Instanz aus `/Applications/Companion.app` mit temporärer Konfiguration. Der Test importiert zwei erzeugte Seiten, prüft die gemeinsame Modulverbindung und drückt alle 13 Buttons. Ein lokaler PIXERA-Simulator prüft die tatsächlich gesendeten Cue-Befehle. Das PIXERA-Modul muss für die Testinstanz über den offiziellen Modulkatalog verfügbar sein. Die persönliche Companion-Konfiguration und ein echter PIXERA-Server werden nicht verwendet.

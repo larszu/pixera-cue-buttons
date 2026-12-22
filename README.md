@@ -35,6 +35,8 @@ open "build/PIXERA Cue Buttons.app"
 
 `./build.sh --local` baut nur für die Architektur des aktuellen Macs. Der Build signiert die App lokal ad hoc. Für die Verteilung außerhalb der eigenen Build-Umgebung gelten die macOS-Vorgaben für Signatur und Notarisierung.
 
+Das App-Symbol liegt fertig als `Resources/AppIcon.icns` im Repo und stammt aus dem gemeinsamen Icon-Satz der Lars Zumpe Medienproduktion (`larszu/lz-icons`). Der Build kopiert die Datei nur. `./test.sh` prüft vorher mit `iconutil`, dass macOS sie lesen kann und dass sie 16, 32, 128, 256 und 512 px je einfach und in Retina enthält. Ein neues Icon ersetzt diese eine Datei; am Build ändert sich nichts.
+
 Der GitHub-Workflow **Release** baut und testet die Universal-App. Ein Tag im Format `vX.Y.Z` setzt die App-Version aus dem Tag und veröffentlicht das ZIP im GitHub-Release. Ein manueller Start auf einem Branch speichert das ZIP nur als Workflow-Artefakt.
 
 ## Integration

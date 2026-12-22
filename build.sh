@@ -31,8 +31,7 @@ else
   cp "${binaries[0]}" "$contents/MacOS/PIXERACueButtons"
 fi
 
-xcrun swift -module-cache-path "$build/module-cache" "$project/Tools/MakeIcon.swift" "$contents/Resources/AppIcon.icns"
-
+cp "$project/Resources/AppIcon.icns" "$contents/Resources/AppIcon.icns"
 cp "$project/Resources/Info.plist" "$contents/Info.plist"
 /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $version" "$contents/Info.plist"
 cp "$project"/Resources/Fonts/* "$contents/Resources/Fonts/"

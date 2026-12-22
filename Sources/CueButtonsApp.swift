@@ -19,6 +19,15 @@ struct CueButtonsApp: App {
                 .preferredColorScheme(appearance.scheme)
         }
         .defaultSize(width: 760, height: 680)
+        .commands {
+            CommandGroup(after: .appInfo) {
+                Button("Lizenzen von Drittanbietern") {
+                    if let url = Bundle.main.url(forResource: "THIRD_PARTY_NOTICES", withExtension: "txt") {
+                        NSWorkspace.shared.open(url)
+                    }
+                }
+            }
+        }
     }
 }
 

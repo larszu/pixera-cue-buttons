@@ -4,7 +4,7 @@ Stand 2026-12-16 · erzeugt aus Issues, PRs, Doku, git log, Memory (keine Chats)
 ## Zweck, Zielgruppe, Reife, Version
 - Native macOS-App, die aus PIXERA-Timeline-Cues importierbare Buttons für Bitfocus Companion 5.1 erzeugt (Nummer, Name, Farbe); Tastendruck springt zum Cue und führt dessen Operation aus (README).
 - Zielgruppe: Bediener von PIXERA-Medienservern, die Companion nutzen (README; Zielgruppe nicht ausdrücklich beschrieben, abgeleitet).
-- Läuft ab macOS 14, Apple Silicon und Intel; ad hoc signiert, nicht notarisiert (README).
+- Läuft ab macOS 14, Apple Silicon und Intel; mit Developer ID signiert und notarisiert (README).
 - Reife: kleines Repo, 4 Commits seit 2026-11-27, ein Release (git log, gh release).
 - Version: v1.0.0 (2026-11-27) (Release/Tag). Memory-Dateien zu diesem Repo: keine.
 
@@ -20,7 +20,7 @@ Stand 2026-12-16 · erzeugt aus Issues, PRs, Doku, git log, Memory (keine Chats)
 - Keine Issues, keine geschlossenen PRs mit Ablehnung; nichts belegt.
 
 ## Bekannte Bugs und Grenzen
-- Nicht notarisiert, ad hoc signiert; macOS verlangt Freigabe beim ersten Start (README).
+- Ein lokaler Build ist nur ad hoc signiert; signiert und notarisiert wird im Release-Workflow (`packaging/mac-signieren.sh`).
 - PIXERA muss nach Änderung der API-Einstellungen neu gestartet werden; Allowlist muss App-Rechner und Companion erlauben (README).
 - Änderungen an Cues erfordern erneuten Scan und Re-Import; Import in bestehende Seiten ersetzt deren Inhalt (README).
 - Companion braucht weiterhin einen JSON/TCP-Port, auch wenn die App über JSON/TCP (dl) scannt (README).

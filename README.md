@@ -11,7 +11,7 @@ Native macOS-App, die aus PIXERA-Timeline-Cues importierbare Buttons für Bitfoc
 
 ## Download
 
-Lade das macOS-Universal-ZIP von den [GitHub-Releases](https://github.com/larszu/pixera-cue-buttons/releases) herunter. Entpacke es und ziehe **PIXERA Cue Buttons.app** nach Programme. Die App läuft ab macOS 14 auf Apple Silicon und Intel. Sie ist ad hoc signiert und nicht Apple-notarisiert; macOS kann beim ersten Öffnen eine manuelle Freigabe unter **Datenschutz & Sicherheit** verlangen.
+Lade das macOS-Universal-ZIP von den [GitHub-Releases](https://github.com/larszu/pixera-cue-buttons/releases) herunter. Entpacke es und ziehe **PIXERA Cue Buttons.app** nach Programme. Die App läuft ab macOS 14 auf Apple Silicon und Intel. Sie ist mit Developer ID signiert und von Apple notarisiert.
 
 ## Verwendung
 
@@ -33,7 +33,7 @@ Voraussetzung für den Build ist Xcode mit Swift 6. Die gebaute App läuft ab ma
 open "build/PIXERA Cue Buttons.app"
 ```
 
-`./build.sh --local` baut nur für die Architektur des aktuellen Macs. Der Build signiert die App lokal ad hoc. Für die Verteilung außerhalb der eigenen Build-Umgebung gelten die macOS-Vorgaben für Signatur und Notarisierung.
+`./build.sh --local` baut nur für die Architektur des aktuellen Macs. Ein lokaler Build ist nur ad hoc signiert; Releases signiert und notarisiert der Workflow (`packaging/mac-signieren.sh`).
 
 Das App-Symbol liegt fertig als `Resources/AppIcon.icns` im Repo und stammt aus dem gemeinsamen Icon-Satz der Lars Zumpe Medienproduktion (`larszu/lz-icons`). Der Build kopiert die Datei nur. `./test.sh` prüft vorher mit `iconutil`, dass macOS sie lesen kann und dass sie 16, 32, 128, 256 und 512 px je einfach und in Retina enthält. Der Release-Lauf prüft danach am fertigen Bündel, dass es genau diese Datei unter dem in `Info.plist` eingetragenen Namen mitbringt. Ein neues Icon ersetzt diese eine Datei; am Build ändert sich nichts.
 
